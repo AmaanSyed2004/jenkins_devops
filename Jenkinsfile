@@ -1,18 +1,18 @@
 node {
-    tools {
-        maven 'default'
-        jdk 'default'
-    }
+    // Set up tools manually
+    def mvnHome = tool 'default'  // Maven installation name from Jenkins Global Tools
+    def jdkHome = tool 'default'  // JDK installation name from Jenkins Global Tools
+    env.PATH = "${jdkHome}/bin;${mvnHome}/bin;${env.PATH}"
 
     try {
         stage('Build') {
             echo 'Building the project...'
-            bat 'mvn clean install'
+            bat "${mvnHome}\\bin\\mvn.cmd clean install"
         }
 
         stage('Test') {
             echo 'Running tests...'
-            bat 'mvn test'
+            bat "${mvnHome}\\bin\\mvn.cmd test"
         }
 
         stage('Deploy') {
