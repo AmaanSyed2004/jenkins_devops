@@ -2,8 +2,8 @@ pipeline {
     agent any
 
     tools {
-        maven 'Maven 3.9.11'
-        jdk 'Java 21.0.8'
+        maven 'default'
+        jdk 'default'
     }
 
     stages {
